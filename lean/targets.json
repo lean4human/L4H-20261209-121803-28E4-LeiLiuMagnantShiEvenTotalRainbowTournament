@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-121803-28E4-LeiLiuMagnantShiEvenTotalRainbowTournament",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist natural numbers $n,k$ with $4\\le k\\le 2n-4$ and $k$ even, and a strongly connected tournament $T$ on $n$ vertices with ordinary total rainbow connection number $\\overrightarrow{\\mathrm{trc}}(T)=k$?",
+          "title": "Can a tournament have an even total rainbow connection number? (Lei–Liu–Magnant–Shi, Problem 20, first question)",
+          "value": "Theorem 19 realizes the odd values in its range. The first question asks whether any even value in the stated range can occur as the minimum palette size for ordinary total rainbow connection in a tournament."
+        },
+        "zh": {
+          "statement": "是否存在自然数 $n,k$，满足 $4\\le k\\le 2n-4$ 且 $k$ 为偶数，并且存在一个有 $n$ 个顶点的强连通竞赛图 $T$，使其普通总彩虹连通数 $\\overrightarrow{\\mathrm{trc}}(T)=k$？",
+          "title": "竞赛图的总彩虹连通数能否为偶数？（Lei–Liu–Magnant–Shi，Problem 20 第一问）",
+          "value": "定理 19 实现了其范围内的奇数值。第一问考察竞赛图普通总彩虹连通所需的最少颜色数能否取到题定范围内的某个偶数值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hui Lei",
+          "Henry Liu",
+          "Colton Magnant",
+          "Yongtang Shi"
+        ],
+        "locator": "arXiv:1701.04283v2, §4, Problem 20, first sentence, printed p. 16 (PDF p. 16). Definitions on printed pp. 2–3.",
+        "path": "README.md",
+        "prior_credit": "Lei, Liu, Magnant and Shi posed the question. The TrureTuring dossier at 775935691cbcfb5437c73b046757cfe04ff96ca1 records a family with ordinary and strong total rainbow connection numbers equal to six for all n ≥ 8. Its order-eight case answers the first question.",
+        "revision": "5b190290097814510f0e3e6611be713b74d8868d",
+        "sha256": "299b7466794d820cf3565adec28ca31faabdf682d7f79bdf920bffc3049a7aa2"
+      },
+      "state": "preparing",
+      "target_digest": "5f4d760cd3bf4873810f1dfe0e821104a595833632aa99b49ee7dd10ee2084f5"
+    }
+  }
 }
