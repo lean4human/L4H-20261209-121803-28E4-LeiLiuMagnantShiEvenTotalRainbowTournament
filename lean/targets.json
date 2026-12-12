@@ -24,6 +24,30 @@
           "value": "定理 19 实现了其范围内的奇数值。第一问考察竞赛图普通总彩虹连通所需的最少颜色数能否取到题定范围内的某个偶数值。"
         }
       },
+      "review": {
+        "boundary_cases": "The inclusive bounds force at least four vertices. A vertex reaches itself by a zero-arc path. Positive-length paths exclude both endpoints from their internal vertices.",
+        "correspondence": {
+          "conclusion": "There exist an order, a color count and a tournament with exactly that ordinary total rainbow connection number.",
+          "correspondence": "The finite cardinality is the order. Attainment and failure of all smaller palettes express the exact ordinary minimum.",
+          "definitions": "The directed path is a list of distinct vertices. Arc colors and internal vertex colors must be pairwise distinct together under one total coloring.",
+          "hypotheses": "The tournament has the chosen finite order. The color count is even and lies between the two inclusive bounds.",
+          "reviewer": "site-review-4Lp4bxge90VUta6GpLHGXUuGRsMgBuODWj66oynZPuQ",
+          "scope": "The first sentence gives the entire target. The second sentence independently asks about the strong parameter based on shortest paths.",
+          "source_statement": "The first sentence of Problem Twenty appears in section four on printed and PDF page sixteen of the authors’ second arXiv version."
+        },
+        "dependencies": "The frozen proposition uses Mathlib finite types and list chains. The separately cited solution transfers the exact ordinary minimum from the fixed Trureturing family.",
+        "domains": "Orders and palette sizes are natural numbers. An orientation is a binary relation on a finite vertex type, and a total coloring uses one common finite palette.",
+        "evidence": {
+          "audit_sha256": "650de43ab66b0a4f32aa84d2e32bf18554964bd10d7e23e292ddb772ef850ba7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3bfad31825baf980be9f11c914c84a48b0d408bc5f3fb67a8096eae26b573456"
+        },
+        "nonvacuity": "The target requires an actual finite tournament and a successful coloring. The later order-eight construction with six colors gives a witness.",
+        "preparer": "site-publication-5b190290097814510f0e3e6611be713b74d8868d",
+        "reviewer": "site-review-4Lp4bxge90VUta6GpLHGXUuGRsMgBuODWj66oynZPuQ",
+        "source_sha256": "299b7466794d820cf3565adec28ca31faabdf682d7f79bdf920bffc3049a7aa2",
+        "target_digest": "5f4d760cd3bf4873810f1dfe0e821104a595833632aa99b49ee7dd10ee2084f5"
+      },
       "source": {
         "authors": [
           "Hui Lei",
@@ -37,7 +61,7 @@
         "revision": "5b190290097814510f0e3e6611be713b74d8868d",
         "sha256": "299b7466794d820cf3565adec28ca31faabdf682d7f79bdf920bffc3049a7aa2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f4d760cd3bf4873810f1dfe0e821104a595833632aa99b49ee7dd10ee2084f5"
     }
   }
