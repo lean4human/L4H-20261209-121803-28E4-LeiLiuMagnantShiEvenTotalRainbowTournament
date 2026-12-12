@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural subtraction does not add admissible small orders because the bounds already force at least four vertices.",
+      "clause": "existence-and-even-range",
+      "conclusion": "The claim asks for one admissible order, color count and matching tournament.",
+      "definitions": "The order counts vertices, and remainder zero on division by two expresses evenness.",
+      "dependencies": "Only arithmetic on natural numbers is required for these numerical conditions.",
+      "hypotheses": "Both bounds are inclusive and constrain the same color count.",
+      "nonvacuity": "Order eight and color count six satisfy the numerical constraints, and the fixed family supplies the graph.",
+      "quantifiers": "The order and the color count are existential natural numbers quantified before the tournament.",
+      "scope_and_credit": "The witnesses and bounds are those of the first sentence of Problem Twenty, posed by Lei, Liu, Magnant and Shi.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerical bounds imply that the finite vertex type is nonempty.",
+      "clause": "tournament-order",
+      "conclusion": "One graph of the required order must also meet the palette conditions.",
+      "definitions": "A finite type with a specified Fintype instance represents the vertex set.",
+      "dependencies": "Mathlib Fintype.card gives the cardinality of the chosen finite type.",
+      "hypotheses": "The exact cardinality is the chosen order and the following conjunct imposes the tournament condition.",
+      "nonvacuity": "The order equation fixes the vertex count, while colorability separately supplies connecting paths.",
+      "quantifiers": "There exists a finite vertex type and an arc relation on the type for those same witnesses.",
+      "scope_and_credit": "The paper labels this tournament using the same order and palette count as subscripts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints are covered by irreflexivity. Distinct endpoints satisfy exactly one alternative.",
+      "clause": "tournament-orientation",
+      "conclusion": "The clauses together give a loopless orientation of the complete graph.",
+      "definitions": "For each distinct pair, the disjunction gives one arc and excludes the reverse arc.",
+      "dependencies": "The arc relation and exclusivity are expressed with elementary logical connectives.",
+      "hypotheses": "Distinctness is needed for the orientation disjunction. Irreflexivity holds without a side condition.",
+      "nonvacuity": "The lower bound on the vertex count ensures that the distinct-pair condition has instances.",
+      "quantifiers": "Irreflexivity holds for every vertex, and the directional alternatives cover each pair of distinct vertices.",
+      "scope_and_credit": "The encoding gives the tournament convention used in the original Problem Twenty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An arc coloring extends to unused pairs for a positive palette. A zero palette cannot color any vertex of the witness.",
+      "clause": "common-total-coloring",
+      "conclusion": "A single total coloring uses at most the stated number of colors across vertices and arcs.",
+      "definitions": "Both functions take values in the same finite palette. Restricting the second function to arcs gives the arc coloring.",
+      "dependencies": "The finite type Fin indexes a common palette of the chosen size.",
+      "hypotheses": "The two functions color the same vertex set and its directed arcs. Path constraints read colors only on actual arcs.",
+      "nonvacuity": "Choosing colorings before path witnesses enforces a global assignment shared by all endpoint pairs.",
+      "quantifiers": "One vertex coloring and one arc coloring are chosen before paths are selected for all ordered pairs.",
+      "scope_and_credit": "This is the shared total coloring of vertices and arcs in the original ordinary connection definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal endpoints a singleton list gives a zero-arc path. A direct arc contributes one color with no internal vertices.",
+      "clause": "ordinary-total-rainbow-paths",
+      "conclusion": "Pairwise distinct colors in the combined list give an ordinary total rainbow path and imply strong connectivity.",
+      "definitions": "The vertex list has the specified endpoints, follows arcs and has no repeated vertices. The color list contains arc colors and internal vertex colors together.",
+      "dependencies": "List chains, zipping with the tail and dropping the last entry of the tail implement the path and color conventions.",
+      "hypotheses": "The path is taken under the fixed orientation and uses both color assignments from the common palette.",
+      "nonvacuity": "The endpoint equations exclude the empty list. Distinct endpoints require a positive-length path.",
+      "quantifiers": "For every ordered endpoint pair a directed path exists under the one previously chosen coloring.",
+      "scope_and_credit": "The first sentence uses ordinary directed paths. The independently asked strong version requires shortest paths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smaller palettes are excluded strictly below the attained value. Larger sizes cannot alter minimality.",
+      "clause": "exact-ordinary-minimum",
+      "conclusion": "The two conjuncts yield equality of the ordinary parameter with the selected even count.",
+      "definitions": "An attained palette size with no smaller successful size is the least successful size.",
+      "dependencies": "Both the upper and lower conditions use the same Colorable definition.",
+      "hypotheses": "Attainment and all smaller-size comparisons use ordinary total rainbow coloring of the same fixed graph.",
+      "nonvacuity": "Attainment makes the set of successful sizes nonempty. Failure of every smaller size gives the lower bound.",
+      "quantifiers": "The same tournament admits the selected palette size and rules out every strictly smaller natural size.",
+      "scope_and_credit": "The first question concerns the ordinary minimum. The fixed Trureturing theorem supplies an affirmative witness for that minimum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3bfad31825baf980be9f11c914c84a48b0d408bc5f3fb67a8096eae26b573456",
+  "repository": "lean4human/L4H-20261209-121803-28E4-LeiLiuMagnantShiEvenTotalRainbowTournament",
+  "reviewer_operation": "site-review-4Lp4bxge90VUta6GpLHGXUuGRsMgBuODWj66oynZPuQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Problem Twenty asks for an order, an even palette size within two inclusive bounds and a tournament of that order whose ordinary total rainbow connection number equals that size. The source clauses cover both numeric witnesses, the directed tournament, the shared total coloring and the ordinary rainbow paths for all ordered pairs. Attainment and exclusion of all smaller palettes express the exact minimum. The second sentence is an independent question about shortest paths.",
+  "source_digest": "299b7466794d820cf3565adec28ca31faabdf682d7f79bdf920bffc3049a7aa2",
+  "target_id": "proposition"
+}

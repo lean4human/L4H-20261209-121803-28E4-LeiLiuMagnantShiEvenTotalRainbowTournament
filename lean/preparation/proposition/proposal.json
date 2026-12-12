@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist natural numbers $n,k$ with $4\\le k\\le 2n-4$ and $k$ even,",
+      "id": "existence-and-even-range",
+      "lean_fragment": "∃ n k : ℕ, 4 ≤ k ∧ k ≤ 2 * n - 4 ∧ k % 2 = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a strongly connected tournament $T$ on $n$ vertices",
+      "id": "tournament-order",
+      "lean_fragment": "∃ (V : Type) (vertices : Fintype V), @Fintype.card V vertices = n ∧\n      ∃ arc : V → V → Prop,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A tournament has exactly one directed arc between each pair of distinct vertices and no loops.",
+      "id": "tournament-orientation",
+      "lean_fragment": "(∀ u, ¬ arc u u) ∧\n    ∀ u v, u ≠ v → ((arc u v ∧ ¬ arc v u) ∨ (arc v u ∧ ¬ arc u v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A total coloring assigns colors from a common palette to all vertices and arcs.",
+      "id": "common-total-coloring",
+      "lean_fragment": "∃ (vertexColor : V → Fin m) (arcColor : V → V → Fin m),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is total rainbow connected if for every ordered pair of vertices there is a directed path whose arcs and internal vertices, taken together, have pairwise distinct colors.",
+      "id": "ordinary-total-rainbow-paths",
+      "lean_fragment": "∀ u v : V, ∃ path : List V,\n      path.head? = some u ∧ path.getLast? = some v ∧\n      path.Nodup ∧ path.IsChain arc ∧\n      ((path.zipWith arcColor path.tail) ++ (path.tail.dropLast.map vertexColor)).Nodup",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with ordinary total rainbow connection number $\\overrightarrow{\\mathrm{trc}}(T)=k$?",
+      "id": "exact-ordinary-minimum",
+      "lean_fragment": "LeiLiuMagnantShi20Ordinary.Colorable arc k ∧\n        ∀ m : ℕ, m < k → ¬ LeiLiuMagnantShi20Ordinary.Colorable arc m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b190290097814510f0e3e6611be713b74d8868d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement encodes a finite tournament and one coloring of its arcs and vertices from a shared palette. Every ordered vertex pair requires a directed path whose arcs and internal vertices have distinct colors. Attainment and failure of every smaller palette express the exact minimum.",
+      "credit": "Hui Lei, Henry Liu, Colton Magnant and Yongtang Shi posed the question in their 2017 preprint. The later Trureturing family answers it affirmatively by attaining an ordinary minimum of six colors on a tournament of eight vertices.",
+      "motivation": "The nineteenth theorem in the paper realizes odd values in a specified range. The first question of Problem Twenty asks whether a tournament can have an even ordinary total rainbow connection number within the stated bounds.",
+      "statement": "Do there exist natural numbers $n,k$ with $4\\le k\\le 2n-4$ and $k$ even, and a strongly connected tournament $T$ on $n$ vertices with ordinary total rainbow connection number $\\overrightarrow{\\mathrm{trc}}(T)=k$?",
+      "title": "Can a tournament have an even total rainbow connection number? (Lei–Liu–Magnant–Shi, Problem 20, first question)"
+    },
+    "zh": {
+      "contribution": "Lean 陈述刻画有限竞赛图，并用同一个调色板给弧和顶点着色。对每一对有序顶点都要求存在一条有向路径，路径的弧和内部顶点的颜色合在一起两两不同。选定大小的调色板可用且所有更小的调色板均不可用，从而刻画精确最小值。",
+      "credit": "Hui Lei、Henry Liu、Colton Magnant 与 Yongtang Shi 在二〇一七年的预印本中提出此问。Trureturing 后来的竞赛图族给出肯定答复，其中八个顶点的竞赛图恰需六种颜色实现普通总彩虹连通。",
+      "motivation": "论文第十九号定理实现了指定范围内的奇数值。第二十题第一问考察竞赛图的普通总彩虹连通数能否取到题定范围内的某个偶数值。",
+      "statement": "是否存在自然数 $n,k$，满足 $4\\le k\\le 2n-4$ 且 $k$ 为偶数，并且存在一个有 $n$ 个顶点的强连通竞赛图 $T$，使其普通总彩虹连通数 $\\overrightarrow{\\mathrm{trc}}(T)=k$？",
+      "title": "竞赛图的总彩虹连通数能否为偶数？（Lei–Liu–Magnant–Shi，Problem 20 第一问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-121803-28E4-LeiLiuMagnantShiEvenTotalRainbowTournament",
+  "review_scope": {
+    "boundary_cases": "The inclusive bounds force at least four vertices. A vertex reaches itself by a zero-arc path. Positive-length paths exclude both endpoints from their internal vertices.",
+    "correspondence": {
+      "conclusion": "There exist an order, a color count and a tournament with exactly that ordinary total rainbow connection number.",
+      "correspondence": "The finite cardinality is the order. Attainment and failure of all smaller palettes express the exact ordinary minimum.",
+      "definitions": "The directed path is a list of distinct vertices. Arc colors and internal vertex colors must be pairwise distinct together under one total coloring.",
+      "hypotheses": "The tournament has the chosen finite order. The color count is even and lies between the two inclusive bounds.",
+      "reviewer": "site-review-4Lp4bxge90VUta6GpLHGXUuGRsMgBuODWj66oynZPuQ",
+      "scope": "The first sentence gives the entire target. The second sentence independently asks about the strong parameter based on shortest paths.",
+      "source_statement": "The first sentence of Problem Twenty appears in section four on printed and PDF page sixteen of the authors’ second arXiv version."
+    },
+    "dependencies": "The frozen proposition uses Mathlib finite types and list chains. The separately cited solution transfers the exact ordinary minimum from the fixed Trureturing family.",
+    "domains": "Orders and palette sizes are natural numbers. An orientation is a binary relation on a finite vertex type, and a total coloring uses one common finite palette.",
+    "nonvacuity": "The target requires an actual finite tournament and a successful coloring. The later order-eight construction with six colors gives a witness.",
+    "preparer": "site-publication-5b190290097814510f0e3e6611be713b74d8868d",
+    "reviewer": "site-review-4Lp4bxge90VUta6GpLHGXUuGRsMgBuODWj66oynZPuQ",
+    "source_sha256": "299b7466794d820cf3565adec28ca31faabdf682d7f79bdf920bffc3049a7aa2",
+    "target_digest": "5f4d760cd3bf4873810f1dfe0e821104a595833632aa99b49ee7dd10ee2084f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hui Lei",
+      "Henry Liu",
+      "Colton Magnant",
+      "Yongtang Shi"
+    ],
+    "locator": "arXiv:1701.04283v2, §4, Problem 20, first sentence, printed p. 16 (PDF p. 16). Definitions on printed pp. 2–3.",
+    "path": "README.md",
+    "prior_credit": "Lei, Liu, Magnant and Shi posed the question. The TrureTuring dossier at 775935691cbcfb5437c73b046757cfe04ff96ca1 records a family with ordinary and strong total rainbow connection numbers equal to six for all n ≥ 8. Its order-eight case answers the first question.",
+    "revision": "5b190290097814510f0e3e6611be713b74d8868d",
+    "sha256": "299b7466794d820cf3565adec28ca31faabdf682d7f79bdf920bffc3049a7aa2"
+  },
+  "source_digest": "299b7466794d820cf3565adec28ca31faabdf682d7f79bdf920bffc3049a7aa2",
+  "sources": {
+    "README.md": {
+      "sha256": "299b7466794d820cf3565adec28ca31faabdf682d7f79bdf920bffc3049a7aa2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Card\nimport Mathlib.Data.List.Chain\n\n/-- A loopless orientation with exactly one arc between each pair of distinct vertices. -/\ndef LeiLiuMagnantShi20Ordinary.IsTournament {V : Type} (arc : V → V → Prop) : Prop :=\n  (∀ u, ¬ arc u u) ∧\n    ∀ u v, u ≠ v → ((arc u v ∧ ¬ arc v u) ∨ (arc v u ∧ ¬ arc u v))\n\n/-- A palette of at most `m` colors suffices if each ordered pair has a directed\npath on which the arcs and internal vertices have pairwise distinct colors. -/\ndef LeiLiuMagnantShi20Ordinary.Colorable {V : Type}\n    (arc : V → V → Prop) (m : ℕ) : Prop :=\n  ∃ (vertexColor : V → Fin m) (arcColor : V → V → Fin m),\n    ∀ u v : V, ∃ path : List V,\n      path.head? = some u ∧ path.getLast? = some v ∧\n      path.Nodup ∧ path.IsChain arc ∧\n      ((path.zipWith arcColor path.tail) ++ (path.tail.dropLast.map vertexColor)).Nodup\n\n/-- Lei, Liu, Magnant and Shi, Problem 20, first question.\nThe ordinary total rainbow connection number is the least sufficient palette size. -/\ndef wishpool_target_prop : Prop :=\n  ∃ n k : ℕ, 4 ≤ k ∧ k ≤ 2 * n - 4 ∧ k % 2 = 0 ∧\n    ∃ (V : Type) (vertices : Fintype V), @Fintype.card V vertices = n ∧\n      ∃ arc : V → V → Prop,\n        LeiLiuMagnantShi20Ordinary.IsTournament arc ∧\n        LeiLiuMagnantShi20Ordinary.Colorable arc k ∧\n        ∀ m : ℕ, m < k → ¬ LeiLiuMagnantShi20Ordinary.Colorable arc m\n",
+    "state": "preparing",
+    "target_digest": "5f4d760cd3bf4873810f1dfe0e821104a595833632aa99b49ee7dd10ee2084f5"
+  },
+  "target_id": "proposition"
+}
